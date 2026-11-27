@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل أوامر PHP Laravel الشامل</title>
+
+    <!-- Google Fonts: Cairo for Arabic UI & JetBrains Mono for Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        laravel: {
+                            DEFAULT: '#FF2D20',
+                            50: '#FFF1F0',
+                            100: '#FFE0DE',
+                            500: '#FF2D20',
+                            600: '#E02418',
+                            700: '#BD1A10',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle scrollbar for code blocks */
+        .code-scroll::-webkit-scrollbar {
+            height: 6px;
+        }
+        .code-scroll::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 9999px;
+        }
+        .code-scroll::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.35);
+            border-radius: 9999px;
+        }
+        .code-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-laravel/20 selection:text-laravel">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Logo & Brand -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-laravel/10 dark:bg-laravel/15 flex items-center justify-center border border-laravel/20 group-hover:scale-105 transition-transform">
+                    <!-- Laravel-inspired geometric SVG icon -->
+                    <svg class="w-6 h-6 text-laravel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white block leading-none">دليل Laravel</span>
+                    <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">مرجع أوامر Artisan الشامل</span>
+                </div>
+            </a>
+
+            <!-- Navigation & Actions -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="#guidelines" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <svg class="w-4 h-4 text-laravel" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    الإرشادات وأفضل الممارسات
+                </a>
+
+                <!-- Dark/Light Theme Toggle -->
+                <button id="themeToggle" type="button" aria-label="تبديل المظهر" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-laravel/50">
+                    <!-- Sun Icon (shown in dark mode) -->
+                    <svg id="sunIcon" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                    <!-- Moon Icon (shown in light mode) -->
+                    <svg id="moonIcon" class="w-5 h-5 block dark:hidden text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50">
+        <!-- Decorative subtle background glow -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[36rem] h-[18rem] bg-laravel/10 dark:bg-laravel/15 blur-3xl rounded-full"></div>
+        </div>
+
+        <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-laravel/10 text-laravel text-xs sm:text-sm font-bold mb-5 border border-laravel/20">
+                <span class="w-2 h-2 rounded-full bg-laravel animate-pulse"></span>
+                مرجع المطورين السريع • PHP Laravel Artisan
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4 leading-tight">
+                دليل أوامر <span class="text-laravel">PHP Laravel</span> الشامل
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed">
+                كل أوامر <code class="font-mono text-sm px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-laravel" dir="ltr">php artisan</code> الأساسية والمتقدمة في مكان واحد مع شرح عملي، تحذيرات بيئة الإنتاج، وإمكانية النسخ بضغطة زر.
+            </p>
+
+            <!-- Live Search Bar -->
+            <div class="max-w-2xl mx-auto relative">
+                <div class="relative flex items-center">
+                    <div class="absolute right-4 text-slate-400 pointer-events-none">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    <input
+                        id="searchInput"
+                        type="text"
+                        placeholder="ابحث عن أمر (مثل: migrate، make:model، cache، جدول، كاش)..."
+                        class="w-full pr-12 pl-12 py-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-laravel dark:focus:border-laravel focus:bg-white dark:focus:bg-slate-950 shadow-sm transition-all text-base"
+                        autocomplete="off"
+                    >
+                    <button
+                        id="clearSearchBtn"
+                        type="button"
+                        aria-label="مسح البحث"
+                        class="hidden absolute left-3 p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors"
+                    >
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+        <!-- Category Filter Tabs -->
+        <div class="mb-6">
+            <div id="categoryTabs" class="flex flex-wrap items-center gap-2 sm:gap-2.5" role="tablist" aria-label="تصنيفات الأوامر">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+
+        <!-- Results Count Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6 text-sm text-slate-500 dark:text-slate-400">
+            <p id="resultsCount" class="font-semibold"></p>
+            <p class="text-xs hidden sm:block">نصيحة: اضغط على زر <span class="font-bold text-slate-700 dark:text-slate-200">نسخ</span> لنسخ الأمر مباشرة إلى الطرفية (Terminal)</p>
+        </div>
+
+        <!-- Commands Grid -->
+        <div id="commandsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Empty State (Shown when search yields no results) -->
+        <div id="emptyState" class="hidden text-center py-16 px-4 bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">لم يتم العثور على أوامر مطابقة</h3>
+            <p class="text-slate-500 dark:text-slate-400 text-sm mb-6 max-w-md mx-auto">
+                جرّب البحث بكلمات أخرى مثل <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded" dir="ltr">migrate</code> أو <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded" dir="ltr">cache</code> أو تصفح جميع التصنيفات.
+            </p>
+            <button id="resetSearchBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-laravel hover:bg-laravel-600 text-white font-bold text-sm shadow-sm transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+                مسح البحث وإظهار الكل
+            </button>
+        </div>
+
+        <!-- Guidelines & Best Practices Section -->
+        <section id="guidelines" class="mt-16 pt-12 border-t border-slate-200 dark:border-slate-800 scroll-mt-20">
+            <div class="mb-8">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-laravel bg-laravel/10 px-3 py-1 rounded-full">دليل عملي</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-3 mb-2">
+                    إرشادات وأفضل الممارسات في Laravel
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+                    فروقات جوهرية ونصائح مهمة لتجنب فقدان البيانات وتحسين أداء مشروعك في بيئة الإنتاج.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Guide Card 0: Local Network / Phone Access -->
+                <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-6 border-2 border-laravel/25 dark:border-laravel/30 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-laravel/10 text-laravel flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">خطوات فتح المشروع من الهاتف أو جهاز آخر على نفس الشبكة (LAN)</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">لتجربة التصميم والـ API مباشرة على الموبايل عبر نفس شبكة الـ Wi-Fi</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-600 dark:text-slate-300">
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-laravel text-white text-xs font-bold mb-2">1</span>
+                            <h4 class="font-bold text-slate-900 dark:text-white mb-1">شغّل السيرفر على الشبكة</h4>
+                            <p class="text-xs leading-relaxed mb-2">نفّذ الأمر التالي في الطرفية لفتح السيرفر لكل الأجهزة المتصلة بالشبكة:</p>
+                            <code class="font-mono text-xs font-bold text-laravel block bg-slate-950/90 px-2.5 py-1.5 rounded-lg" dir="ltr">php artisan serve --host=0.0.0.0 --port=8000</code>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-laravel text-white text-xs font-bold mb-2">2</span>
+                            <h4 class="font-bold text-slate-900 dark:text-white mb-1">اعرف عنوان IP لجهازك</h4>
+                            <p class="text-xs leading-relaxed">في ويندوز افتح CMD واكتب <code class="font-mono text-xs px-1 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white" dir="ltr">ipconfig</code> وانسخ قيمة <strong>IPv4 Address</strong>. وفي ماك أو لينكس استخدم <code class="font-mono text-xs px-1 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white" dir="ltr">ifconfig</code>.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-laravel text-white text-xs font-bold mb-2">3</span>
+                            <h4 class="font-bold text-slate-900 dark:text-white mb-1">افتح الرابط من الهاتف</h4>
+                            <p class="text-xs leading-relaxed">اكتب في متصفح الهاتف <code class="font-mono text-xs font-bold text-laravel" dir="ltr">http://YOUR-IP:8000</code> (مثلاً <code class="font-mono text-xs" dir="ltr">http://192.168.1.5:8000</code>). تأكد من السماح للمنفذ <strong>8000</strong> في جدار الحماية (Firewall) وتشغيل <code class="font-mono text-xs" dir="ltr">npm run dev -- --host</code> لظهور تنسيقات Vite.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guide Card 1: Migration Differences -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">الفرق بين fresh و refresh و rollback</h3>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+                        <li class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                            <code class="font-mono text-xs font-bold text-laravel block mb-1" dir="ltr">php artisan migrate:rollback</code>
+                            يتراجع عن <strong>آخر دفعة (Batch)</strong> فقط من الـ Migrations عبر تنفيذ دالة <code class="font-mono text-xs" dir="ltr">down()</code>. آمن نسبياً أثناء التطوير للتراجع عن آخر تعديل.
+                        </li>
+                        <li class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                            <code class="font-mono text-xs font-bold text-laravel block mb-1" dir="ltr">php artisan migrate:refresh</code>
+                            يتراجع عن <strong>جميع</strong> الـ Migrations خطوة بخطوة عبر دالة <code class="font-mono text-xs" dir="ltr">down()</code> ثم يعيد تشغيلها من جديد.
+                        </li>
+                        <li class="p-3 rounded-xl bg-red-50/70 dark:bg-red-950/30 border border-red-200/70 dark:border-red-900/50">
+                            <code class="font-mono text-xs font-bold text-red-600 dark:text-red-400 block mb-1" dir="ltr">php artisan migrate:fresh</code>
+                            <strong>يحذف جميع الجداول مباشرة (DROP)</strong> دون استدعاء <code class="font-mono text-xs" dir="ltr">down()</code> ثم يعيد بناء قاعدة البيانات من الصفر. أسرع أثناء التطوير لكنه يمسح كل البيانات!
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Guide Card 2: make:model Flags -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">اختصارات أمر <code class="font-mono text-base text-laravel" dir="ltr">make:model</code></h3>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">
+                        يمكنك دمج هذه الاختصارات في أمر واحد مثل <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-laravel" dir="ltr">php artisan make:model Product -mcr</code> لتوفير الوقت:
+                    </p>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-sm">
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                            <code class="font-mono font-bold text-laravel text-sm" dir="ltr">-m</code>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">إنشاء ملف Migration</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                            <code class="font-mono font-bold text-laravel text-sm" dir="ltr">-c</code>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">إنشاء Controller</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                            <code class="font-mono font-bold text-laravel text-sm" dir="ltr">-r</code>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Controller نوع Resource</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                            <code class="font-mono font-bold text-laravel text-sm" dir="ltr">-f</code>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">إنشاء Factory</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                            <code class="font-mono font-bold text-laravel text-sm" dir="ltr">-s</code>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">إنشاء Seeder</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-laravel/5 dark:bg-laravel/10 border border-laravel/20">
+                            <code class="font-mono font-bold text-laravel text-sm" dir="ltr">-a</code>
+                            <p class="text-xs text-slate-700 dark:text-slate-200 mt-1 font-semibold">إنشاء كل ما سبق + Policy</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guide Card 3: Production Tips -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">نصائح النشر في بيئة الإنتاج (Production)</h3>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                        <li>
+                            استخدم <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-emerald-600 dark:text-emerald-400" dir="ltr">php artisan optimize</code> بعد كل تحديث لتخزين الإعدادات والمسارات والواجهات في الكاش وتسريع التطبيق.
+                        </li>
+                        <li>
+                            <strong>تجنب نهائياً</strong> تشغيل <code class="font-mono text-xs text-red-500" dir="ltr">migrate:fresh</code> أو <code class="font-mono text-xs text-red-500" dir="ltr">db:wipe</code> على سيرفر الإنتاج لأنها ستحذف بيانات المستخدمين بالكامل.
+                        </li>
+                        <li>
+                            عند تنفيذ الـ Migrations في الإنتاج، استخدم <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800" dir="ltr">php artisan migrate --force</code> بحذر بعد أخذ نسخة احتياطية (Backup) لقاعدة البيانات.
+                        </li>
+                        <li>
+                            بعد تحديث الكود، شغّل <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800" dir="ltr">php artisan queue:restart</code> حتى تقرأ الـ Workers الكود الجديد.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Guide Card 4: Schema Dumping -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">متى تستخدم <code class="font-mono text-base text-laravel" dir="ltr">schema:dump --prune</code>؟</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+                        مع نمو المشروع وتراكم عشرات أو مئات ملفات الـ Migrations، يصبح تنفيذ <code class="font-mono text-xs" dir="ltr">migrate</code> بطيئاً جداً خاصة أثناء الاختبارات (Testing) أو إعداد بيئة مطور جديد.
+                    </p>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        يقوم أمر <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-laravel" dir="ltr">php artisan schema:dump --prune</code> بدمج هيكل قاعدة البيانات الحالي في ملف SQL واحد داخل مجلد <code class="font-mono text-xs" dir="ltr">database/schema</code> وحذف ملفات الـ Migrations القديمة تلقائياً، مما يسرّع بناء القاعدة بشكل هائل.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-16 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+            <p class="font-medium">
+                دليل أوامر <span class="text-laravel font-bold">PHP Laravel</span> الشامل — صُمم لمساعدة المطورين العرب.
+            </p>
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+                </svg>
+                العودة للأعلى
+            </button>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        /**
+         * Categories configuration
+         */
+        const categories = [
+            { id: 'all', label: 'الكل' },
+            { id: 'server', label: 'تشغيل السيرفر المحلي والشبكة (LAN)' },
+            { id: 'database', label: 'قواعد البيانات والدمج' },
+            { id: 'make', label: 'إنشاء الملفات (Make)' },
+            { id: 'cache', label: 'الكاش والتحسين' },
+            { id: 'routes', label: 'المسارات (Routes)' },
+            { id: 'queues', label: 'المهام والجدولة' },
+            { id: 'project', label: 'إعداد المشروع والنظام' },
+            { id: 'testing', label: 'الاختبار والأدوات' },
+        ];
+
+        /**
+         * Comprehensive Laravel Commands Dataset (70+ commands)
+         */
+        const commandsData = [
+            // ================= 0. Local Server & LAN =================
+            {
+                category: 'server',
+                title: 'تشغيل السيرفر المحلي الافتراضي',
+                description: 'يشغّل خادم التطوير المحلي على جهازك فقط عبر العنوان http://127.0.0.1:8000.',
+                command: 'php artisan serve',
+                badge: { type: 'tip', text: 'الأكثر استخداماً' }
+            },
+            {
+                category: 'server',
+                title: 'تشغيل السيرفر على جميع الأجهزة في الشبكة (LAN)',
+                description: 'يتيح فتح المشروع من الهاتف أو أي جهاز متصل بنفس شبكة الواي فاي عبر IP جهازك.',
+                command: 'php artisan serve --host=0.0.0.0 --port=8000',
+                badge: { type: 'tip', text: 'للشبكة والهاتف' },
+                note: 'افتح http://YOUR-IP:8000 من متصفح الهاتف (مثلاً http://192.168.1.5:8000).'
+            },
+            {
+                category: 'server',
+                title: 'تشغيل السيرفر على الشبكة بالمنفذ الافتراضي',
+                description: 'يشغّل السيرفر لجميع أجهزة الشبكة المحلية تلقائياً باستخدام المنفذ الافتراضي 8000.',
+                command: 'php artisan serve --host=0.0.0.0'
+            },
+            {
+                category: 'server',
+                title: 'تشغيل السيرفر على منفذ (Port) مخصص',
+                description: 'يشغّل السيرفر المحلي على المنفذ 8080 في حال كان المنفذ 8000 مستخدماً لمشروع آخر.',
+                command: 'php artisan serve --port=8080'
+            },
+            {
+                category: 'server',
+                title: 'تشغيل السيرفر على عنوان IP محدد',
+                description: 'يربط السيرفر بعنوان IP معين لجهازك داخل الشبكة المحلية بدلاً من جميع الواجهات.',
+                command: 'php artisan serve --host=192.168.1.5 --port=8000',
+                note: 'استبدل 192.168.1.5 بعنوان IPv4 الفعلي لجهازك من أمر ipconfig.'
+            },
+            {
+                category: 'server',
+                title: 'تشغيل سيرفر Vite على الشبكة المحلية',
+                description: 'يشغّل ملفات CSS و JS الخاصة بـ Vite على الشبكة لتظهر التنسيقات بشكل سليم على الهاتف والأجهزة الأخرى.',
+                command: 'npm run dev -- --host',
+                badge: { type: 'info', text: 'ضروري مع Vite' }
+            },
+            {
+                category: 'server',
+                title: 'تشغيل السيرفر و Vite و Queue و Logs معاً',
+                description: 'يشغّل بيئة التطوير الكاملة (Serve + Vite + Queue + Pail Logs) في أمر واحد متكامل.',
+                command: 'composer run dev',
+                badge: { type: 'info', text: 'Laravel 11 & 12' }
+            },
+
+            // ================= 1. Database & Migrations =================
+            {
+                category: 'database',
+                title: 'إنشاء ملف جدول جديد (Migration)',
+                description: 'ينشئ ملف Migration جديد لإنشاء جدول باسم products في قاعدة البيانات.',
+                command: 'php artisan make:migration create_products_table',
+                badge: { type: 'tip', text: 'الأكثر استخداماً' }
+            },
+            {
+                category: 'database',
+                title: 'تعديل جدول موجود مسبقاً',
+                description: 'ينشئ ملف Migration لإضافة عمود أو تعديل جدول موجود دون حذفه.',
+                command: 'php artisan make:migration add_price_to_products_table --table=products'
+            },
+            {
+                category: 'database',
+                title: 'تنفيذ جميع ملفات الـ Migrations',
+                description: 'يرفع وينفذ جميع ملفات الـ Migrations الجديدة التي لم تُنفذ بعد في قاعدة البيانات.',
+                command: 'php artisan migrate',
+                badge: { type: 'tip', text: 'أساسي' }
+            },
+            {
+                category: 'database',
+                title: 'تنفيذ الـ Migrations في بيئة الإنتاج',
+                description: 'يجبر Laravel على تنفيذ الـ Migrations في بيئة Production دون سؤال للتأكيد.',
+                command: 'php artisan migrate --force',
+                badge: { type: 'info', text: 'بيئة الإنتاج' }
+            },
+            {
+                category: 'database',
+                title: 'عرض حالة الـ Migrations',
+                description: 'يعرض جدولاً يوضح أي ملفات الـ Migrations تم تنفيذها وأيها قيد الانتظار.',
+                command: 'php artisan migrate:status'
+            },
+            {
+                category: 'database',
+                title: 'التراجع عن آخر عملية Migrate',
+                description: 'يلغي آخر دفعة (Batch) من الـ Migrations تم تنفيذها عبر دالة down().',
+                command: 'php artisan migrate:rollback'
+            },
+            {
+                category: 'database',
+                title: 'التراجع عن عدد محدد من الخطوات',
+                description: 'يتراجع عن آخر خطوتين (أو أي عدد تحدده) من الـ Migrations المنفذة.',
+                command: 'php artisan migrate:rollback --step=2'
+            },
+            {
+                category: 'database',
+                title: 'التراجع عن جميع الـ Migrations',
+                description: 'يتراجع عن كافة ملفات الـ Migrations التي تم تنفيذها في المشروع بالكامل.',
+                command: 'php artisan migrate:reset',
+                badge: { type: 'warning', text: 'تحذير: يحذف البيانات' }
+            },
+            {
+                category: 'database',
+                title: 'إعادة تشغيل جميع الـ Migrations',
+                description: 'يتراجع عن كل الـ Migrations ثم يعيد تنفيذها من البداية.',
+                command: 'php artisan migrate:refresh',
+                badge: { type: 'warning', text: 'تحذير: يحذف البيانات' }
+            },
+            {
+                category: 'database',
+                title: 'حذف جميع الجداول وإعادة بنائها',
+                description: 'يحذف كافة الجداول مباشرة (DROP) ويعيد إنشاءها من الصفر بسرعة.',
+                command: 'php artisan migrate:fresh',
+                badge: { type: 'warning', text: 'تحذير: يحذف البيانات' }
+            },
+            {
+                category: 'database',
+                title: 'إعادة بناء القاعدة مع تعبئة البيانات',
+                description: 'يحذف الجداول ويعيد إنشاءها ثم يشغّل جميع الـ Seeders لتعبئة البيانات التجريبية.',
+                command: 'php artisan migrate:fresh --seed',
+                badge: { type: 'warning', text: 'تحذير: يحذف البيانات' }
+            },
+            {
+                category: 'database',
+                title: 'دمج ملفات الـ Migrations (Schema Dump)',
+                description: 'يدمج هيكل الجداول الحالية في ملف SQL واحد لتسريع البناء مع الإبقاء على الملفات القديمة.',
+                command: 'php artisan schema:dump'
+            },
+            {
+                category: 'database',
+                title: 'دمج الـ Migrations وحذف الملفات القديمة',
+                description: 'يدمج هيكل القاعدة في ملف SQL واحد ويحذف ملفات الـ Migrations القديمة تلقائياً.',
+                command: 'php artisan schema:dump --prune',
+                badge: { type: 'tip', text: 'للمشاريع الكبيرة' }
+            },
+            {
+                category: 'database',
+                title: 'إنشاء ملف Seeder',
+                description: 'ينشئ كلاس Seeder جديد لإدخال بيانات افتراضية أو تجريبية في جدول معين.',
+                command: 'php artisan make:seeder ProductSeeder'
+            },
+            {
+                category: 'database',
+                title: 'تشغيل جميع الـ Seeders',
+                description: 'ينفذ كلاس DatabaseSeeder لتعبئة قاعدة البيانات بالبيانات الافتراضية.',
+                command: 'php artisan db:seed'
+            },
+            {
+                category: 'database',
+                title: 'تشغيل Seeder محدد فقط',
+                description: 'ينفذ ملف Seeder معين بالاسم دون تشغيل باقي الـ Seeders.',
+                command: 'php artisan db:seed --class=ProductSeeder'
+            },
+            {
+                category: 'database',
+                title: 'إنشاء ملف Factory',
+                description: 'ينشئ Factory لتوليد بيانات وهمية عشوائية باستخدام مكتبة Faker للاختبارات.',
+                command: 'php artisan make:factory ProductFactory'
+            },
+            {
+                category: 'database',
+                title: 'مسح قاعدة البيانات بالكامل',
+                description: 'يحذف جميع الجداول والـ Views والأنواع من قاعدة البيانات دون إعادة بنائها.',
+                command: 'php artisan db:wipe',
+                badge: { type: 'warning', text: 'خطير: يمسح القاعدة' }
+            },
+
+            // ================= 2. Make Commands =================
+            {
+                category: 'make',
+                title: 'إنشاء Model مع Migration',
+                description: 'ينشئ Model جديد باسم Product مع ملف الـ Migration الخاص به في أمر واحد.',
+                command: 'php artisan make:model Product -m',
+                badge: { type: 'tip', text: 'الأكثر استخداماً' }
+            },
+            {
+                category: 'make',
+                title: 'إنشاء Model مع Migration و Resource Controller',
+                description: 'يختصر إنشاء الموديل والجدول والمتحكم الجاهز بعمليات CRUD في أمر واحد.',
+                command: 'php artisan make:model Product -mcr',
+                note: '-m: Migration | -c: Controller | -r: Resource CRUD'
+            },
+            {
+                category: 'make',
+                title: 'إنشاء Model مع جميع ملحقاته',
+                description: 'ينشئ Model و Migration و Factory و Seeder و Policy و Resource Controller و Form Requests.',
+                command: 'php artisan make:model Product -a',
+                note: 'اختصار -a يساوي --all لإنشاء كل الملفات المرتبطة بالموديل.'
+            },
+            {
+                category: 'make',
+                title: 'إنشاء Resource Controller',
+                description: 'ينشئ Controller جاهز بدوال CRUD السبع (index, create, store, show, edit, update, destroy).',
+                command: 'php artisan make:controller ProductController --resource'
+            },
+            {
+                category: 'make',
+                title: 'إنشاء API Controller',
+                description: 'ينشئ Controller مخصص للـ API بدون دوال create و edit الخاصة بالواجهات.',
+                command: 'php artisan make:controller Api/ProductController --api'
+            },
+            {
+                category: 'make',
+                title: 'إنشاء Middleware',
+                description: 'ينشئ طبقة وسيطة (Middleware) لفحص وتصفية الطلبات الواردة قبل وصولها للـ Controller.',
+                command: 'php artisan make:middleware CheckAge'
+            },
+            {
+                category: 'make',
+                title: 'إنشاء Form Request للتحقق',
+                description: 'ينشئ كلاس مخصص لقواعد التحقق من المدخلات (Validation) وصلاحيات الطلب.',
+                command: 'php artisan make:request StoreProductRequest'
+            },
+            {
+                category: 'make',
+                title: 'إنشاء API Resource',
+                description: 'ينشئ كلاس لتحويل بيانات الـ Model إلى صيغة JSON منسقة ومخصصة للـ API.',
+                command: 'php artisan make:resource ProductResource'
+            },
+            {
+                category: 'make',
+                title: 'إنشاء كلاس بريد إلكتروني (Mailable)',
+                description: 'ينشئ كلاس لإعداد وإرسال رسائل البريد الإلكتروني بسهولة.',
+                command: 'php artisan make:mail OrderShipped'
+            },
+            {
+                category: 'make',
+                title: 'إنشاء إشعار (Notification)',
+                description: 'ينشئ كلاس إشعار يمكن إرساله عبر البريد أو قاعدة البيانات أو SMS أو Slack.',
+                command: 'php artisan make:notification InvoicePaid'
+            },
+            {
+                category: 'make',
+                title: 'إنشاء حدث (Event)',
+                description: 'ينشئ كلاس Event للإعلان عن وقوع حدث معين داخل التطبيق.',
+                command: 'php artisan make:event OrderPlaced'
+            },
+            {
+                category: 'make',
+                title: 'إنشاء مستمع للحدث (Listener)',
+                description: 'ينشئ كلاس Listener ينفذ منطقاً معيناً فور إطلاق الحدث المرتبط به.',
+                command: 'php artisan make:listener SendOrderEmail'
+            },
+            {
+                category: 'make',
+                title: 'إنشاء مهمة بالخلفية (Job)',
+                description: 'ينشئ كلاس Job يمكن إرساله إلى طابور المهام (Queue) للتنفيذ غير المتزامن.',
+                command: 'php artisan make:job ProcessPodcast'
+            },
+            {
+                category: 'make',
+                title: 'إنشاء سياسة صلاحيات (Policy)',
+                description: 'ينشئ كلاس Policy لتنظيم صلاحيات المستخدمين على Model محدد.',
+                command: 'php artisan make:policy ProductPolicy --model=Product'
+            },
+            {
+                category: 'make',
+                title: 'إنشاء مراقب للموديل (Observer)',
+                description: 'ينشئ Observer للاستماع لأحداث الموديل مثل created و updated و deleted.',
+                command: 'php artisan make:observer ProductObserver --model=Product'
+            },
+            {
+                category: 'make',
+                title: 'إنشاء أمر Artisan مخصص',
+                description: 'ينشئ أمر Terminal جديد خاص بمشروعك لتنفيذ مهام دورية أو إدارية.',
+                command: 'php artisan make:command SendEmails'
+            },
+            {
+                category: 'make',
+                title: 'إنشاء مكون Blade (Component)',
+                description: 'ينشئ مكون واجهة قابل لإعادة الاستخدام (Class + Blade View).',
+                command: 'php artisan make:component Alert'
+            },
+
+            // ================= 3. Cache & Optimization =================
+            {
+                category: 'cache',
+                title: 'تحسين شامل للأداء (Optimize)',
+                description: 'يخزن الإعدادات والمسارات والأحداث والواجهات في الكاش لتسريع التطبيق في الإنتاج.',
+                command: 'php artisan optimize',
+                badge: { type: 'info', text: 'مهم للإنتاج' }
+            },
+            {
+                category: 'cache',
+                title: 'مسح جميع أنواع الكاش دفعة واحدة',
+                description: 'يمسح كاش الإعدادات والمسارات والواجهات والأحداث والملفات المترجمة بأمر واحد.',
+                command: 'php artisan optimize:clear',
+                badge: { type: 'tip', text: 'الأكثر استخداماً' }
+            },
+            {
+                category: 'cache',
+                title: 'تخزين ملفات الإعدادات في الكاش',
+                description: 'يدمج جميع ملفات مجلد config في ملف واحد لتسريع تحميل التطبيق.',
+                command: 'php artisan config:cache'
+            },
+            {
+                category: 'cache',
+                title: 'مسح كاش الإعدادات',
+                description: 'يحذف ملف كاش الإعدادات، مفيد جداً بعد تعديل ملف .env.',
+                command: 'php artisan config:clear'
+            },
+            {
+                category: 'cache',
+                title: 'مسح كاش التطبيق (Application Cache)',
+                description: 'يمسح البيانات المخزنة عبر واجهة Cache في Redis أو الملفات أو قاعدة البيانات.',
+                command: 'php artisan cache:clear'
+            },
+            {
+                category: 'cache',
+                title: 'تخزين قوالب Blade في الكاش',
+                description: 'يترجم جميع قوالب Blade مسبقاً لتقليل وقت استجابة الصفحات.',
+                command: 'php artisan view:cache'
+            },
+            {
+                category: 'cache',
+                title: 'مسح كاش قوالب Blade',
+                description: 'يحذف جميع ملفات قوالب Blade المترجمة والمخزنة مؤقتاً.',
+                command: 'php artisan view:clear'
+            },
+            {
+                category: 'cache',
+                title: 'تخزين الأحداث والمستمعين في الكاش',
+                description: 'يخزن خريطة الـ Events والـ Listeners لتجنب فحصها في كل طلب.',
+                command: 'php artisan event:cache'
+            },
+            {
+                category: 'cache',
+                title: 'مسح كاش الأحداث',
+                description: 'يحذف الكاش الخاص بالأحداث والمستمعين.',
+                command: 'php artisan event:clear'
+            },
+
+            // ================= 4. Routes =================
+            {
+                category: 'routes',
+                title: 'عرض جميع مسارات التطبيق',
+                description: 'يعرض جدولاً كاملاً بكل الـ Routes مع نوع الطلب (GET/POST) والـ Controller والـ Middleware.',
+                command: 'php artisan route:list',
+                badge: { type: 'tip', text: 'الأكثر استخداماً' }
+            },
+            {
+                category: 'routes',
+                title: 'تصفية المسارات حسب المسار (Path)',
+                description: 'يعرض المسارات التي تبدأ بـ api فقط لتسهيل القراءة في المشاريع الكبيرة.',
+                command: 'php artisan route:list --path=api'
+            },
+            {
+                category: 'routes',
+                title: 'عرض مسارات مشروعك فقط',
+                description: 'يخفي المسارات القادمة من الحزم الخارجية (Vendor) ويعرض مسارات تطبيقك فقط.',
+                command: 'php artisan route:list --except-vendor'
+            },
+            {
+                category: 'routes',
+                title: 'تخزين المسارات في الكاش',
+                description: 'يسرّع تسجيل المسارات بشكل كبير في بيئة الإنتاج (لا يعمل مع Closures).',
+                command: 'php artisan route:cache'
+            },
+            {
+                category: 'routes',
+                title: 'مسح كاش المسارات',
+                description: 'يحذف ملف كاش المسارات حتى تظهر التعديلات الجديدة في ملفات routes.',
+                command: 'php artisan route:clear'
+            },
+
+            // ================= 5. Queues & Schedule =================
+            {
+                category: 'queues',
+                title: 'تشغيل معالج طابور المهام (Worker)',
+                description: 'يبدأ تشغيل Worker لمعالجة المهام المجدولة في الخلفية (Queues).',
+                command: 'php artisan queue:work',
+                badge: { type: 'tip', text: 'أساسي' }
+            },
+            {
+                category: 'queues',
+                title: 'تشغيل الطابور مع إعادة التحميل التلقائي',
+                description: 'مناسب لبيئة التطوير لأنه يقرأ تعديلات الكود تلقائياً دون الحاجة لإعادة التشغيل.',
+                command: 'php artisan queue:listen'
+            },
+            {
+                category: 'queues',
+                title: 'إعادة تشغيل الـ Queue Workers بأمان',
+                description: 'يرسل إشارة للـ Workers بالتوقف بعد إنهاء المهمة الحالية ليتم تشغيلها بالكود الجديد.',
+                command: 'php artisan queue:restart',
+                badge: { type: 'info', text: 'بيئة الإنتاج' }
+            },
+            {
+                category: 'queues',
+                title: 'عرض المهام الفاشلة',
+                description: 'يعرض قائمة بكل المهام التي فشل تنفيذها في الطابور مع أرقامها التعريفية.',
+                command: 'php artisan queue:failed'
+            },
+            {
+                category: 'queues',
+                title: 'إعادة محاولة جميع المهام الفاشلة',
+                description: 'يعيد إدخال جميع المهام الفاشلة إلى الطابور لمحاولة تنفيذها مجدداً.',
+                command: 'php artisan queue:retry all'
+            },
+            {
+                category: 'queues',
+                title: 'حذف سجل المهام الفاشلة',
+                description: 'يمسح جميع المهام المسجلة في جدول failed_jobs بشكل نهائي.',
+                command: 'php artisan queue:flush',
+                badge: { type: 'warning', text: 'تحذير: يحذف السجل' }
+            },
+            {
+                category: 'queues',
+                title: 'تشغيل المجدول محلياً (Schedule Work)',
+                description: 'يشغّل المهام المجدولة كل دقيقة في بيئة التطوير دون الحاجة لإعداد Cron Job.',
+                command: 'php artisan schedule:work'
+            },
+            {
+                category: 'queues',
+                title: 'تشغيل المهام المجدولة المستحقة الآن',
+                description: 'الأمر الذي يتم ربطه بالـ Cron Job على السيرفر لتنفيذ المهام المجدولة.',
+                command: 'php artisan schedule:run'
+            },
+            {
+                category: 'queues',
+                title: 'عرض قائمة المهام المجدولة',
+                description: 'يعرض جميع المهام المجدولة وموعد التنفيذ القادم لكل مهمة.',
+                command: 'php artisan schedule:list'
+            },
+
+            // ================= 6. Project & Server =================
+            {
+                category: 'project',
+                title: 'إنشاء مشروع Laravel جديد',
+                description: 'ينشئ مشروع Laravel جديد بالكامل عبر Composer داخل مجلد project-name.',
+                command: 'composer create-project laravel/laravel project-name',
+                badge: { type: 'tip', text: 'البداية' }
+            },
+            {
+                category: 'project',
+                title: 'توليد مفتاح التشفير (APP_KEY)',
+                description: 'يولّد مفتاح تشفير عشوائي وآمن ويضعه تلقائياً في ملف .env.',
+                command: 'php artisan key:generate'
+            },
+            {
+                category: 'project',
+                title: 'ربط مجلد التخزين (Storage Link)',
+                description: 'ينشئ رابطاً رمزياً بين public/storage و storage/app/public لعرض الصور والملفات المرفوعة.',
+                command: 'php artisan storage:link',
+                badge: { type: 'tip', text: 'مهم للملفات' }
+            },
+            {
+                category: 'project',
+                title: 'تفعيل وضع الصيانة',
+                description: 'يوقف الموقع مؤقتاً أمام الزوار ويعرض صفحة صيانة (503).',
+                command: 'php artisan down'
+            },
+            {
+                category: 'project',
+                title: 'وضع الصيانة مع رابط سري للمطورين',
+                description: 'يفعّل وضع الصيانة مع إمكانية تصفح الموقع عبر زيارة الرابط /my-secret.',
+                command: 'php artisan down --secret="my-secret"'
+            },
+            {
+                category: 'project',
+                title: 'إيقاف وضع الصيانة',
+                description: 'يعيد الموقع للعمل بشكل طبيعي أمام جميع المستخدمين.',
+                command: 'php artisan up'
+            },
+            {
+                category: 'project',
+                title: 'عرض معلومات البيئة والمشروع',
+                description: 'يعرض ملخصاً شاملاً لإصدار Laravel و PHP وحالة الكاش وقاعدة البيانات.',
+                command: 'php artisan about'
+            },
+            {
+                category: 'project',
+                title: 'فتح بيئة التجربة التفاعلية (Tinker)',
+                description: 'يفتح طرفية تفاعلية لتجربة أوامر Eloquent واستعلامات قاعدة البيانات مباشرة.',
+                command: 'php artisan tinker'
+            },
+            {
+                category: 'project',
+                title: 'تثبيت وتفعيل مسارات الـ API',
+                description: 'في Laravel 11+ يثبّت حزمة Sanctum وينشئ ملف routes/api.php تلقائياً.',
+                command: 'php artisan install:api',
+                badge: { type: 'info', text: 'Laravel 11+' }
+            },
+
+            // ================= 7. Testing & Tools =================
+            {
+                category: 'testing',
+                title: 'تشغيل جميع الاختبارات (Tests)',
+                description: 'يشغّل كافة اختبارات PHPUnit أو Pest في المشروع ويعرض النتائج بوضوح.',
+                command: 'php artisan test',
+                badge: { type: 'tip', text: 'أساسي' }
+            },
+            {
+                category: 'testing',
+                title: 'تشغيل اختبار محدد فقط',
+                description: 'يشغّل ملف اختبار أو دالة اختبار محددة بالاسم لتسريع الفحص.',
+                command: 'php artisan test --filter=ProductTest'
+            },
+            {
+                category: 'testing',
+                title: 'إنشاء ملف اختبار جديد',
+                description: 'ينشئ ملف Feature Test جديد داخل مجلد tests/Feature.',
+                command: 'php artisan make:test ProductTest'
+            },
+            {
+                category: 'testing',
+                title: 'نشر ملفات الحزم الخارجية (Vendor Publish)',
+                description: 'ينسخ ملفات الإعدادات أو الواجهات من الحزم المثبتة إلى مشروعك لتتمكن من تعديلها.',
+                command: 'php artisan vendor:publish'
+            },
+            {
+                category: 'testing',
+                title: 'نشر قوالب التوليد (Stubs)',
+                description: 'ينشر قوالب أوامر make:* في مجلد stubs لتخصيص الكود الافتراضي عند إنشاء الملفات.',
+                command: 'php artisan stub:publish'
+            }
+        ];
+
+        // State
+        let activeCategory = 'all';
+        let searchQuery = '';
+
+        // DOM Elements
+        const categoryTabsEl = document.getElementById('categoryTabs');
+        const commandsGridEl = document.getElementById('commandsGrid');
+        const resultsCountEl = document.getElementById('resultsCount');
+        const emptyStateEl = document.getElementById('emptyState');
+        const searchInputEl = document.getElementById('searchInput');
+        const clearSearchBtnEl = document.getElementById('clearSearchBtn');
+        const resetSearchBtnEl = document.getElementById('resetSearchBtn');
+        const themeToggleBtn = document.getElementById('themeToggle');
+
+        /**
+         * Theme Management (Dark / Light Mode)
+         */
+        function initTheme() {
+            const savedTheme = localStorage.getItem('laravel-guide-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('laravel-guide-theme', isDark ? 'dark' : 'light');
+        });
+
+        /**
+         * Helper: Get category Arabic label by ID
+         */
+        function getCategoryLabel(catId) {
+            const found = categories.find(c => c.id === catId);
+            return found ? found.label : '';
+        }
+
+        /**
+         * Helper: Copy text to clipboard reliably (supports iframe via execCommand fallback)
+         */
+        function copyCommand(text, buttonEl) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+                document.execCommand('copy');
+                showCopySuccess(buttonEl);
+            } catch (err) {
+                console.error('Copy failed:', err);
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+
+        function showCopySuccess(buttonEl) {
+            const originalHTML = buttonEl.innerHTML;
+            buttonEl.innerHTML = `
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                </svg>
+                <span>تم النسخ</span>
+            `;
+            buttonEl.classList.remove('bg-slate-800', 'hover:bg-slate-700', 'text-slate-200');
+            buttonEl.classList.add('bg-emerald-600', 'text-white');
+
+            setTimeout(() => {
+                buttonEl.innerHTML = originalHTML;
+                buttonEl.classList.remove('bg-emerald-600', 'text-white');
+                buttonEl.classList.add('bg-slate-800', 'hover:bg-slate-700', 'text-slate-200');
+            }, 1600);
+        }
+
+        /**
+         * Highlight command syntax for readability
+         */
+        function formatCommandHTML(cmd) {
+            const escaped = cmd
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+
+            if (escaped.startsWith('php artisan ')) {
+                const rest = escaped.slice('php artisan '.length);
+                return `<span class="text-sky-400">php</span> <span class="text-laravel font-semibold">artisan</span> <span class="text-slate-100">${rest}</span>`;
+            }
+            if (escaped.startsWith('composer ')) {
+                const rest = escaped.slice('composer '.length);
+                return `<span class="text-amber-400 font-semibold">composer</span> <span class="text-slate-100">${rest}</span>`;
+            }
+            if (escaped.startsWith('npm ')) {
+                const rest = escaped.slice('npm '.length);
+                return `<span class="text-emerald-400 font-semibold">npm</span> <span class="text-slate-100">${rest}</span>`;
+            }
+            return `<span class="text-slate-100">${escaped}</span>`;
+        }
+
+        /**
+         * Render Category Filter Tabs with counts
+         */
+        function renderCategoryTabs() {
+            categoryTabsEl.innerHTML = '';
+
+            categories.forEach(cat => {
+                const count = cat.id === 'all'
+                    ? commandsData.length
+                    : commandsData.filter(item => item.category === cat.id).length;
+
+                const isActive = activeCategory === cat.id;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.setAttribute('role', 'tab');
+                btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+
+                btn.className = isActive
+                    ? 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-laravel text-white shadow-sm shadow-laravel/25 transition-all'
+                    : 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-laravel/40 hover:text-laravel dark:hover:text-laravel transition-all';
+
+                const badgeClass = isActive
+                    ? 'px-2 py-0.5 text-xs rounded-lg bg-white/20 text-white font-bold'
+                    : 'px-2 py-0.5 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold';
+
+                btn.innerHTML = `
+                    <span>${cat.label}</span>
+                    <span class="${badgeClass}">${count}</span>
+                `;
+
+                btn.addEventListener('click', () => {
+                    activeCategory = cat.id;
+                    renderCategoryTabs();
+                    renderCommands();
+                });
+
+                categoryTabsEl.appendChild(btn);
+            });
+        }
+
+        /**
+         * Render Filtered Commands Grid
+         */
+        function renderCommands() {
+            const query = searchQuery.trim().toLowerCase();
+
+            const filtered = commandsData.filter(item => {
+                const matchesCategory = activeCategory === 'all' || item.category === activeCategory;
+                if (!matchesCategory) return false;
+
+                if (!query) return true;
+                return (
+                    item.command.toLowerCase().includes(query) ||
+                    item.title.toLowerCase().includes(query) ||
+                    item.description.toLowerCase().includes(query) ||
+                    (item.note && item.note.toLowerCase().includes(query)) ||
+                    getCategoryLabel(item.category).toLowerCase().includes(query)
+                );
+            });
+
+            // Update count text
+            resultsCountEl.textContent = `عرض ${filtered.length} من أصل ${commandsData.length} أمر`;
+
+            // Handle empty state
+            if (filtered.length === 0) {
+                commandsGridEl.innerHTML = '';
+                commandsGridEl.classList.add('hidden');
+                emptyStateEl.classList.remove('hidden');
+                return;
+            }
+
+            emptyStateEl.classList.add('hidden');
+            commandsGridEl.classList.remove('hidden');
+            commandsGridEl.innerHTML = '';
+
+            filtered.forEach(item => {
+                const card = document.createElement('article');
+                card.className = 'group flex flex-col justify-between bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 hover:border-laravel/40 dark:hover:border-laravel/40 shadow-sm hover:shadow-md transition-all duration-200';
+
+                // Optional Badge HTML
+                let badgeHTML = '';
+                if (item.badge) {
+                    if (item.badge.type === 'warning') {
+                        badgeHTML = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/60">⚠️ ${item.badge.text}</span>`;
+                    } else if (item.badge.type === 'tip') {
+                        badgeHTML = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/60">★ ${item.badge.text}</span>`;
+                    } else {
+                        badgeHTML = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-sky-900/60">${item.badge.text}</span>`;
+                    }
+                }
+
+                // Optional Note HTML
+                const noteHTML = item.note
+                    ? `<div class="mt-3 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 font-medium" dir="auto">${item.note}</div>`
+                    : '';
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                ${getCategoryLabel(item.category)}
+                            </span>
+                            ${badgeHTML}
+                        </div>
+
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1.5 leading-snug">
+                            ${item.title}
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                            ${item.description}
+                        </p>
+                    </div>
+
+                    <div>
+                        <!-- LTR Terminal Code Block -->
+                        <div class="relative rounded-xl bg-slate-950 border border-slate-800 p-3.5 flex items-center justify-between gap-3" dir="ltr">
+                            <div class="overflow-x-auto code-scroll flex-1">
+                                <code class="font-mono text-xs sm:text-[13px] whitespace-nowrap select-all">${formatCommandHTML(item.command)}</code>
+                            </div>
+                            <button
+                                type="button"
+                                class="copy-btn shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-sans font-bold transition-colors focus:outline-none focus:ring-2 focus:ring-laravel/60"
+                                title="نسخ الأمر"
+                            >
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                </svg>
+                                <span>نسخ</span>
+                            </button>
+                        </div>
+                        ${noteHTML}
+                    </div>
+                `;
+
+                // Attach copy listener
+                const copyBtn = card.querySelector('.copy-btn');
+                copyBtn.addEventListener('click', () => copyCommand(item.command, copyBtn));
+
+                commandsGridEl.appendChild(card);
+            });
+        }
+
+        /**
+         * Search Input Listeners
+         */
+        searchInputEl.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            clearSearchBtnEl.classList.toggle('hidden', searchQuery.length === 0);
+            renderCommands();
+        });
+
+        function resetSearch() {
+            searchQuery = '';
+            activeCategory = 'all';
+            searchInputEl.value = '';
+            clearSearchBtnEl.classList.add('hidden');
+            renderCategoryTabs();
+            renderCommands();
+            searchInputEl.focus();
+        }
+
+        clearSearchBtnEl.addEventListener('click', () => {
+            searchQuery = '';
+            searchInputEl.value = '';
+            clearSearchBtnEl.classList.add('hidden');
+            renderCommands();
+            searchInputEl.focus();
+        });
+
+        resetSearchBtnEl.addEventListener('click', resetSearch);
+
+        // Initialize App
+        initTheme();
+        renderCategoryTabs();
+        renderCommands();
+    </script>
+</body>
+</html>
